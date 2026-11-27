@@ -14,8 +14,9 @@ export default async function PolicyPage({ searchParams }: { searchParams: Promi
           <span className="eyebrow"><span className="pip" /> Set once by finance</span>
           <h1>Your rules</h1>
           <p className="lead">
-            Every Claude connected to Leash reads this before it plans anything. Then Leash checks each request against it,
-            to the rupee. The AI can&apos;t talk its way past a limit.
+            Write them once. Every Claude on your team reads them before it plans a thing.
+            <br />
+            Then Leash checks each request, to the rupee. No AI gets to talk its way past a limit.
           </p>
         </div>
       </div>
@@ -23,7 +24,7 @@ export default async function PolicyPage({ searchParams }: { searchParams: Promi
       {sp.saved && (
         <div className="note ok" style={{ marginBottom: 14 }}>
           <div className="nt">Saved</div>
-          Every Claude on your team uses this from the next request.
+          Saved. Every Claude on your team follows this from the very next request.
         </div>
       )}
 
@@ -65,7 +66,7 @@ export default async function PolicyPage({ searchParams }: { searchParams: Promi
               <td colSpan={3}>
                 <span className="mono small">₹</span>{" "}
                 <input type="number" name="autoApproveLimit" defaultValue={policy.autoApproveLimit} min={0} step={1} />{" "}
-                <span className="muted small">Within policy and under this total? Approved instantly. Anything else comes to you.</span>
+                <span className="muted small">Within policy and under this? Approved instantly. Anything else comes to you.</span>
               </td>
             </tr>
             <tr>

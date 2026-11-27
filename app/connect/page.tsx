@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 
 export const dynamic = "force-dynamic";
@@ -15,8 +16,9 @@ export default async function ConnectPage() {
           <span className="eyebrow"><span className="pip" /> Takes 2 minutes</span>
           <h1>Plug Leash into Claude</h1>
           <p className="lead">
-            Leash has no AI of its own. Your team&apos;s Claude does the thinking, and Leash keeps the rules. So you never
-            pay for AI twice.
+            Leash has no AI of its own &mdash; on purpose.
+            <br />
+            Your team&apos;s Claude does the thinking. Leash keeps the rules. You don&apos;t pay for AI twice.
           </p>
         </div>
       </div>
@@ -33,7 +35,7 @@ export default async function ConnectPage() {
               <li>In Claude, open <strong>Settings → Connectors</strong> and click <strong>Add custom connector</strong>.</li>
               <li>Name it <strong>Leash</strong>, paste the URL above, and click <strong>Add</strong>. No login is needed for this demo workspace.</li>
               <li>Start a new chat, switch Leash on from the <strong>+</strong> menu, and ask Claude to plan something.</li>
-              <li>Come back to <a href="/" className="link">Requests</a>. It&apos;s already there. Edit it, approve it.</li>
+              <li>Come back to <Link href="/#requests" className="link">Requests</Link>. It&apos;s already there. Waiting on you.</li>
             </ol>
           </div>
         </div>

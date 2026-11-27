@@ -197,3 +197,39 @@ th.num { font-size: 11.5px; font-family: var(--mono); }
 .logo .tile { display: inline-grid; place-items: center; }
 a.link { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .hero-dark .eyebrow .pip { box-shadow: none; }
+
+/* ---------- v4: navigation + motion ---------- */
+html { scroll-behavior: smooth; }
+#requests { scroll-margin-top: 84px; }
+
+nav a.nl { position: relative; padding: 6px 0; transition: color 0.2s; }
+nav a.nl::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
+}
+nav a.nl:hover::after, nav a.nl.on::after { transform: scaleX(1); }
+nav a.nl.on { color: var(--ink); }
+.btn.solid.on { box-shadow: 0 0 0 3px var(--accent-soft); }
+
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-in { animation: pageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.sk { border-radius: 8px; background: linear-gradient(90deg, #ebeae4 0%, #f7f6f2 50%, #ebeae4 100%); background-size: 800px 100%; animation: shimmer 1.1s linear infinite; }
+.sk-eyebrow { width: 160px; height: 14px; margin-bottom: 18px; }
+.sk-h1 { width: min(520px, 90%); height: 44px; margin-bottom: 14px; }
+.sk-lead { width: min(640px, 100%); height: 18px; margin-bottom: 30px; }
+.sk-card { width: 100%; height: 280px; border-radius: 16px; }
+
+/* "why" band on the homepage */
+.why-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 34px; }
+.why-band > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; font-size: 17px; letter-spacing: -0.015em; }
+.why-band .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
+.why-band > div:last-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+.why-band > div:last-child .k { color: var(--accent); }
+@media (max-width: 860px) { .why-band { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-in, .sk { animation: none; }
+}

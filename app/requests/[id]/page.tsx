@@ -33,7 +33,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="wrap">
-      <Link href="/" className="back">← All requests</Link>
+      <Link href="/#requests" className="back">← All requests</Link>
       <div className="head">
         <div>
           <span className="eyebrow"><span className="pip" /> {r.ref} · Sent by Claude for {r.employee}</span>
@@ -56,7 +56,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           {r.status === "auto_approved" && (
             <div className="note ok">
               <div className="nt">Auto-approved</div>
-              Everything&apos;s within policy and under the limit. Leash approved it, and nobody had to chase anyone.
+              Within policy. Under the limit. Approved on the spot &mdash; nobody had to chase anybody.
             </div>
           )}
           {r.justification && (

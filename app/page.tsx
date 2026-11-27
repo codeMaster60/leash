@@ -32,8 +32,9 @@ export default async function Home() {
             Your team&apos;s Claude plans the spend. <span className="hl">Leash decides.</span>
           </h1>
           <p className="lead">
-            People already plan trips and pick tools in Claude. Leash puts your company&apos;s rules right there, before a single
-            rupee moves. No AI inside. Just your rules, applied the same way every time.
+            Your team already plans trips in Claude. Picks hotels in Claude. Compares tools in Claude.
+            <br />
+            Here&apos;s the thing &mdash; Claude has never read your policy. Leash puts it right there. Before the first rupee moves.
           </p>
           <div className="cta">
             <Link className="btn white" href="/connect">Connect Claude →</Link>
@@ -43,28 +44,43 @@ export default async function Home() {
             <div>
               <div className="n">01 · Claude plans</div>
               <div className="t">Ask Claude to plan a trip.</div>
-              <p>It reads your policy from Leash first, so the plan starts inside the rules.</p>
+              <p>It reads your policy before it plans anything. So the plan starts inside the rules &mdash; not outside them.</p>
             </div>
             <div>
               <div className="n">02 · Leash checks</div>
               <div className="t">Every item, every time.</div>
-              <p>Fixed rules, no guesswork. Within policy and under the limit? Approved on the spot.</p>
+              <p>Fixed rules. To the rupee. Within policy? Approved on the spot. Nobody chases anybody.</p>
             </div>
             <div>
               <div className="n">03 · You decide</div>
               <div className="t">Only what needs you.</div>
-              <p>Anything over the line lands here. Change the amount, approve, done. Their Claude sees it instantly.</p>
+              <p>Only what crosses the line lands on your desk. Edit. Approve. Done. Their Claude knows instantly.</p>
             </div>
           </div>
         </div>
       </section>
 
       <div className="wrap section">
-        <div className="head">
+        <div className="why-band">
+          <div>
+            <div className="k">Today</div>
+            &ldquo;Find me a hotel near BKC.&rdquo; Claude finds a great one. You book it.
+          </div>
+          <div>
+            <div className="k">Three weeks later</div>
+            Policy says &#8377;6,000 a night. It was &#8377;8,500. Claim rejected.
+          </div>
+          <div>
+            <div className="k">The fix</div>
+            Rules first. Spend second. That&apos;s the entire design of Leash.
+          </div>
+        </div>
+
+        <div className="head" id="requests">
           <div>
             <span className="eyebrow"><span className="pip" /> {policy.company} · Demo workspace</span>
             <h2>Requests</h2>
-            <p className="muted small" style={{ margin: 0 }}>Everything your team&apos;s Claude has sent over, newest first.</p>
+            <p className="muted small" style={{ margin: 0 }}>Everything your team&apos;s Claude has sent over &mdash; newest first.</p>
           </div>
           <Link className="btn" href="/policy">Edit policy</Link>
         </div>
@@ -102,7 +118,7 @@ export default async function Home() {
             <tbody>
               {requests.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="muted">Nothing here yet. Connect Claude and ask it to plan a trip :)</td>
+                  <td colSpan={5} className="muted">Quiet in here. Connect Claude, ask it to plan a trip, and watch it land.</td>
                 </tr>
               )}
               {requests.map((r) => (

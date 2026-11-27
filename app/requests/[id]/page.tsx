@@ -32,44 +32,41 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
   const editable = r.status === "pending";
 
   return (
-    <>
-      <p className="small" style={{ margin: "0 0 10px" }}>
-        <Link href="/">← All requests</Link>
-      </p>
-      <div className="hero">
+    <div className="wrap">
+      <Link href="/" className="back">← All requests</Link>
+      <div className="head">
         <div>
-          <span className="tag">{r.ref} · created by Claude for {r.employee}</span>
+          <span className="eyebrow"><span className="pip" /> {r.ref} · Sent by Claude for {r.employee}</span>
           <h1>{r.title}</h1>
-          {r.purpose && <p className="sub" style={{ margin: 0 }}>{r.purpose}</p>}
+          {r.purpose && <p className="lead">{r.purpose}</p>}
         </div>
-        <span className={`badge b-${r.status}`} style={{ fontSize: 14, padding: "6px 14px" }}>
-          {STATUS_LABEL[r.status]}
-        </span>
+        <span className={`badge big b-${r.status}`}>{STATUS_LABEL[r.status]}</span>
       </div>
 
       <div className="two">
         <div className="stack">
           {r.status === "pending" && r.reasons.length > 0 && (
-            <div className="callout">
-              <strong>Why Leash sent this to you</strong>
-              <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
-                {r.reasons.map((x, i) => (
-                  <li key={i}>{x}</li>
-                ))}
+            <div className="note warn">
+              <div className="nt">Why this landed on your desk</div>
+              <ul>
+                {r.reasons.map((x, i) => <li key={i}>{x}</li>)}
               </ul>
             </div>
           )}
           {r.status === "auto_approved" && (
-            <div className="callout ok">Every item is within policy and under the auto-approve limit, so Leash approved it automatically.</div>
+            <div className="note ok">
+              <div className="nt">Auto-approved</div>
+              Everything&apos;s within policy and under the limit. Leash approved it, and nobody had to chase anyone.
+            </div>
           )}
           {r.justification && (
-            <div className="callout info">
-              <strong>Employee&apos;s justification</strong>
-              <div>{r.justification}</div>
+            <div className="note info">
+              <div className="nt">What they said</div>
+              {r.justification}
             </div>
           )}
 
-          <form action={decideAction} className="card" style={{ padding: 0 }}>
+          <form action={decideAction} className="card">
             <input type="hidden" name="id" value={r.id} />
             <input type="hidden" name="count" value={r.items.length} />
             <table>
@@ -77,7 +74,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                 <tr>
                   <th>Item</th>
                   <th>Policy check</th>
-                  <th className="num">Requested</th>
+                  <th className="num">Asked</th>
                   <th className="num">{editable ? "Approve up to" : "Approved"}</th>
                 </tr>
               </thead>
@@ -85,8 +82,8 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                 {r.items.map((it, i) => (
                   <tr key={i}>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{it.description}</div>
-                      <div className="muted small">
+                      <div className="t-title">{it.description}</div>
+                      <div className="t-meta">
                         {CAT[it.category]}
                         {it.vendor && <> · {it.vendor}</>}
                         {it.city && <> · {it.city}</>}
@@ -100,7 +97,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                       ) : (
                         <>
                           <span className="badge b-over">Over policy</span>
-                          <div className="small muted" style={{ marginTop: 4 }}>{it.violation}</div>
+                          <div className="why">{it.violation}</div>
                         </>
                       )}
                     </td>
@@ -112,38 +109,33 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                           name={`approved_${i}`}
                           defaultValue={it.within_policy ? it.amount : Math.min(it.amount, it.limit * it.units)}
                           min={0}
-                          step={100}
+                          max={it.amount}
+                          step={1}
                           aria-label={`Approved amount for ${it.description}`}
                         />
-                      ) : it.approved_amount == null ? (
-                        "—"
-                      ) : (
-                        inr(it.approved_amount)
-                      )}
+                      ) : it.approved_amount == null ? "—" : inr(it.approved_amount)}
                     </td>
                   </tr>
                 ))}
-                <tr>
-                  <td colSpan={2} style={{ fontWeight: 700 }}>Total</td>
-                  <td className="num" style={{ fontWeight: 700 }}>{inr(r.total_requested)}</td>
-                  <td className="num" style={{ fontWeight: 700 }}>
-                    {r.total_approved == null ? (editable ? "" : "—") : inr(r.total_approved)}
-                  </td>
+                <tr className="total">
+                  <td colSpan={2}>Total</td>
+                  <td className="num">{inr(r.total_requested)}</td>
+                  <td className="num">{r.total_approved == null ? (editable ? "" : "—") : inr(r.total_approved)}</td>
                 </tr>
               </tbody>
             </table>
 
-            <div style={{ padding: 16, borderTop: "1px solid var(--line)" }}>
+            <div className="decide">
               {editable ? (
                 <>
                   <p className="small muted" style={{ marginTop: 0 }}>
-                    Over-policy items start at the policy limit. Change any amount, then approve. The employee&apos;s Claude can
-                    only spend up to what you approve here.
+                    Over-policy items start at the limit. Change anything, then approve. Their Claude can&apos;t spend a rupee
+                    more than what you set here.
                   </p>
-                  <div className="row" style={{ alignItems: "flex-start", marginBottom: 12 }}>
+                  <div className="row" style={{ alignItems: "flex-start", marginBottom: 14 }}>
                     <div style={{ flex: 1, minWidth: 220 }}>
-                      <label htmlFor="note">Note to employee (optional)</label>
-                      <textarea id="note" name="note" placeholder="e.g. Approved, but book by Friday to keep the rate." />
+                      <label htmlFor="note">Note for them (optional)</label>
+                      <textarea id="note" name="note" placeholder="e.g. Approved. Just book it by Friday so the rate holds." />
                     </div>
                     <div>
                       <label htmlFor="by">Your name</label>
@@ -151,8 +143,8 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                     </div>
                   </div>
                   <div className="row">
-                    <button className="btn green" name="decision" value="approve">Approve</button>
-                    <button className="btn red" name="decision" value="reject">Reject</button>
+                    <button className="btn go" name="decision" value="approve">Approve</button>
+                    <button className="btn no" name="decision" value="reject">Reject</button>
                   </div>
                 </>
               ) : (
@@ -161,15 +153,15 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                     {r.decided_by ? <>Decided by {r.decided_by}{r.decided_at && <> · {when(r.decided_at)}</>}</> : "Decided by Leash policy"}
                     {r.manager_note && <> · &ldquo;{r.manager_note}&rdquo;</>}
                   </span>
-                  <button className="btn" name="decision" value="reopen">Reopen &amp; edit</button>
+                  <button className="btn sm" name="decision" value="reopen">Reopen &amp; edit</button>
                 </div>
               )}
             </div>
           </form>
         </div>
 
-        <div className="card">
-          <h2>Activity</h2>
+        <div className="card pad">
+          <h3>What happened</h3>
           <ul className="timeline">
             {r.activity.map((a, i) => (
               <li key={i}>
@@ -179,10 +171,10 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
             ))}
           </ul>
           <p className="small muted" style={{ marginBottom: 0 }}>
-            The employee can ask Claude &ldquo;Is {r.ref} approved?&rdquo; at any time. Claude reads the status from Leash.
+            They can just ask Claude, &ldquo;Is {r.ref} approved?&rdquo; and it checks right here.
           </p>
         </div>
       </div>
-    </>
+    </div>
   );
 }

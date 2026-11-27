@@ -129,7 +129,7 @@ async function callTool(name: string, args: Record<string, unknown>, base: strin
         title: args.title as string,
         purpose: args.purpose as string | undefined,
         justification: args.justification as string | undefined,
-        items: args.items as never,
+        items: (typeof args.items === "string" ? JSON.parse(args.items) : args.items) as never,
       });
       const next =
         r.status === "pending"

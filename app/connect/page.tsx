@@ -9,52 +9,42 @@ export default async function ConnectPage() {
   const url = `${proto}://${host}/api/mcp`;
 
   return (
-    <>
-      <span className="tag">2 minutes</span>
-      <h1>Connect Leash to Claude</h1>
-      <p className="sub">
-        Leash has no AI of its own. Your team&apos;s own Claude does the planning and Leash enforces the rules, so you never pay
-        for AI twice.
-      </p>
-
-      <div className="two">
-        <div className="stack">
-          <div className="card">
-            <h2>Connector URL</h2>
-            <code className="code codebox">{url}</code>
-          </div>
-          <div className="card">
-            <h2>Steps</h2>
-            <ol className="steps">
-              <li>
-                In Claude, open <strong>Settings → Connectors</strong> and click <strong>Add custom connector</strong>.
-              </li>
-              <li>
-                Name it <strong>Leash</strong>, paste the URL above, and click <strong>Add</strong>. No login is needed for this demo
-                workspace.
-              </li>
-              <li>
-                In a new chat, open the <strong>+</strong> menu (or the tools menu), make sure <strong>Leash</strong> is switched on,
-                and ask Claude to plan something.
-              </li>
-              <li>
-                Come back to <a href="/">Requests</a> to see what Claude created, then edit and approve it.
-              </li>
-            </ol>
-          </div>
-        </div>
-        <div className="card">
-          <h2>Try asking Claude</h2>
-          <div className="prompt">I&apos;m Sai from Product. Plan my client visit to Mumbai next Tuesday and Wednesday from Hyderabad, and submit it to Leash.</div>
-          <div className="prompt">We need Notion for 8 people on the ops team. Check our policy and raise a request in Leash.</div>
-          <div className="prompt">[Attach a hotel screenshot] Can I book this for my Delhi trip? Submit it to Leash.</div>
-          <div className="prompt">Is LSH-1004 approved yet? How much can I spend on the hotel?</div>
-          <p className="small muted" style={{ marginBottom: 0 }}>
-            Claude reads the policy from Leash, plans within it, and submits the request. Leash decides: auto-approve or send to the
-            manager.
+    <div className="wrap section">
+      <div className="head">
+        <div>
+          <span className="eyebrow"><span className="pip" /> Takes 2 minutes</span>
+          <h1>Plug Leash into Claude</h1>
+          <p className="lead">
+            Leash has no AI of its own. Your team&apos;s Claude does the thinking, and Leash keeps the rules. So you never
+            pay for AI twice.
           </p>
         </div>
       </div>
-    </>
+
+      <div className="two">
+        <div className="stack">
+          <div className="card pad">
+            <h3>Connector URL</h3>
+            <code className="code">{url}</code>
+          </div>
+          <div className="card pad">
+            <h3>Steps</h3>
+            <ol className="steps">
+              <li>In Claude, open <strong>Settings → Connectors</strong> and click <strong>Add custom connector</strong>.</li>
+              <li>Name it <strong>Leash</strong>, paste the URL above, and click <strong>Add</strong>. No login is needed for this demo workspace.</li>
+              <li>Start a new chat, switch Leash on from the <strong>+</strong> menu, and ask Claude to plan something.</li>
+              <li>Come back to <a href="/" className="link">Requests</a>. It&apos;s already there. Edit it, approve it.</li>
+            </ol>
+          </div>
+        </div>
+        <div className="card pad">
+          <h3>Try asking Claude</h3>
+          <div className="prompt">I&apos;m Sai from Product. Plan my client visit to Mumbai next Tuesday and Wednesday, from Hyderabad. Hotel near BKC, please. Send it to Leash.</div>
+          <div className="prompt">The ops team needs Notion for 8 people. Check our policy and raise it in Leash.</div>
+          <div className="prompt">[Hotel screenshot] Can I book this for my Delhi trip? Put it in Leash.</div>
+          <div className="prompt">Is LSH-1004 approved yet? How much can I spend on the hotel?</div>
+        </div>
+      </div>
+    </div>
   );
 }

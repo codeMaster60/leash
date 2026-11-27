@@ -201,7 +201,8 @@ export async function decide(
     const changes: string[] = [];
     items = items.map((it, i) => {
       const raw = d.approved?.[i];
-      const val = raw == null || !Number.isFinite(raw) ? it.amount : Math.max(0, Math.round(raw));
+      // A manager can lower an amount, never raise it above what was asked.
+      const val = raw == null || !Number.isFinite(raw) ? it.amount : Math.min(it.amount, Math.max(0, Math.round(raw)));
       if (val !== it.amount) changes.push(`${it.description}: ${inr(it.amount)} → ${inr(val)}`);
       return { ...it, approved_amount: val };
     });

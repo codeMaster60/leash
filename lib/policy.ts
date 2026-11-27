@@ -99,7 +99,7 @@ export function checkItems(policy: Policy, items: ItemInput[]) {
   if (!Array.isArray(items) || items.length === 0) throw new Error("A request needs at least one item.");
 
   const checked: CheckedItem[] = items.map((raw, i) => {
-    const amount = Number(raw.amount);
+    const amount = typeof raw.amount === "string" ? Number(String(raw.amount).replace(/[^0-9.]/g, "")) : Number(raw.amount);
     if (!Number.isFinite(amount) || amount <= 0) throw new Error(`Item ${i + 1} needs a positive amount in INR.`);
     const units = Math.max(1, Math.round(Number(raw.units) || 1));
     const category = normalizeCategory(raw.category);

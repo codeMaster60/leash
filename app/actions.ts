@@ -21,7 +21,7 @@ export async function decideAction(form: FormData) {
     decision,
     approved,
     note: String(form.get("note") || ""),
-    by: String(form.get("by") || "Manager"),
+    by: String(form.get("by") || "Finance Manager"),
   });
   revalidatePath("/");
   revalidatePath(`/requests/${id}`);

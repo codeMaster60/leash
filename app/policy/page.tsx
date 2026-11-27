@@ -3,74 +3,84 @@ import { savePolicyAction } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
 
+const cap = (s: string) => s.replace(/\b\w/g, (ch) => ch.toUpperCase());
+
 export default async function PolicyPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const [policy, sp] = await Promise.all([getPolicy(), searchParams]);
   return (
-    <>
-      <span className="tag">Set once by finance</span>
-      <h1>Spend policy</h1>
-      <p className="sub">
-        Your team&apos;s Claude reads these rules live from Leash before it plans anything. Leash then checks every request against
-        them with fixed rules, so the AI can&apos;t talk its way past a limit.
-      </p>
+    <div className="wrap section">
+      <div className="head">
+        <div>
+          <span className="eyebrow"><span className="pip" /> Set once by finance</span>
+          <h1>Your rules</h1>
+          <p className="lead">
+            Every Claude connected to Leash reads this before it plans anything. Then Leash checks each request against it,
+            to the rupee. The AI can&apos;t talk its way past a limit.
+          </p>
+        </div>
+      </div>
+
       {sp.saved && (
-        <div className="callout ok" style={{ marginBottom: 18 }}>
-          Policy saved. Every Claude connected to Leash uses it from the next request.
+        <div className="note ok" style={{ marginBottom: 14 }}>
+          <div className="nt">Saved</div>
+          Every Claude on your team uses this from the next request.
         </div>
       )}
-      <form action={savePolicyAction} className="card" style={{ padding: 0 }}>
+
+      <form action={savePolicyAction} className="card">
         <table>
           <thead>
             <tr>
               <th>Category</th>
               <th>Limit</th>
               <th>Metro-city limit</th>
-              <th className="hide-sm">Other rules</th>
+              <th className="hide-sm">Also</th>
             </tr>
           </thead>
           <tbody>
             {policy.rules.map((r) => (
               <tr key={r.category}>
-                <td style={{ fontWeight: 600 }}>{r.label}</td>
+                <td className="t-title">{r.label}</td>
                 <td>
-                  ₹ <input type="number" name={`limit_${r.category}`} defaultValue={r.limit} min={0} step={100} />{" "}
+                  <span className="mono small">₹</span>{" "}
+                  <input type="number" name={`limit_${r.category}`} defaultValue={r.limit} min={0} step={1} />{" "}
                   <span className="muted small">{r.unit}</span>
                 </td>
                 <td>
                   {r.metroLimit != null ? (
                     <>
-                      ₹ <input type="number" name={`metro_${r.category}`} defaultValue={r.metroLimit} min={0} step={100} />{" "}
+                      <span className="mono small">₹</span>{" "}
+                      <input type="number" name={`metro_${r.category}`} defaultValue={r.metroLimit} min={0} step={1} />{" "}
                       <span className="muted small">{r.unit}</span>
                     </>
                   ) : (
                     <span className="muted">—</span>
                   )}
                 </td>
-                <td className="hide-sm muted small">{r.allowedClass ? `${r.allowedClass[0].toUpperCase()}${r.allowedClass.slice(1)} class only` : ""}</td>
+                <td className="hide-sm muted small">{r.allowedClass ? `${cap(r.allowedClass)} class only` : ""}</td>
               </tr>
             ))}
             <tr>
-              <td style={{ fontWeight: 600 }}>Auto-approve limit</td>
+              <td className="t-title">Auto-approve up to</td>
               <td colSpan={3}>
-                ₹ <input type="number" name="autoApproveLimit" defaultValue={policy.autoApproveLimit} min={0} step={500} />{" "}
-                <span className="muted small">Requests within policy and at or below this total are approved automatically. Anything else goes to a manager.</span>
+                <span className="mono small">₹</span>{" "}
+                <input type="number" name="autoApproveLimit" defaultValue={policy.autoApproveLimit} min={0} step={1} />{" "}
+                <span className="muted small">Within policy and under this total? Approved instantly. Anything else comes to you.</span>
               </td>
             </tr>
             <tr>
-              <td style={{ fontWeight: 600 }}>Company name</td>
+              <td className="t-title">Company</td>
               <td colSpan={3}>
                 <input type="text" name="company" defaultValue={policy.company} style={{ width: 260 }} />
               </td>
             </tr>
           </tbody>
         </table>
-        <div style={{ padding: 16, borderTop: "1px solid var(--line)" }} className="row">
-          <button className="btn primary">Save policy</button>
-          <span className="small muted">
-            Metro cities: {policy.metroCities.map((c) => c.replace(/\b\w/g, (ch) => ch.toUpperCase())).join(", ")}
-          </span>
+        <div className="decide row" style={{ justifyContent: "space-between" }}>
+          <span className="small muted">Metro cities: {policy.metroCities.map(cap).join(", ")}</span>
+          <button className="btn solid">Save policy</button>
         </div>
       </form>
-    </>
+    </div>
   );
 }
